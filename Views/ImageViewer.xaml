@@ -1,0 +1,107 @@
+﻿<Window x:Class="PizzaMania.Views.ImageViewer"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Просмотр изображения" 
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True">
+
+    <Window.Resources>
+        <!-- Анимация появления -->
+        <Storyboard x:Key="FadeInStoryboard">
+            <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                            From="0" To="1" Duration="0:0:0.3"/>
+        </Storyboard>
+
+        <!-- Анимация исчезновения -->
+        <Storyboard x:Key="FadeOutStoryboard" Completed="FadeOutCompleted">
+            <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                            From="1" To="0" Duration="0:0:0.2"/>
+        </Storyboard>
+    </Window.Resources>
+
+    <Grid>
+        
+
+        <!-- Контейнер для картинки -->
+        <Grid Margin="50">
+            <!-- Внешний Border с тенью (эмуляция ShadowDepth) -->
+            <Border Background="White" 
+                    CornerRadius="15" 
+                    BorderBrush="#CCCCCC" 
+                    BorderThickness="1"
+                    Margin="0,0,0,5">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="15" 
+                                      ShadowDepth="3" 
+                                      Opacity="0.4"
+                                      Color="Black"/>
+                </Border.Effect>
+            </Border>
+
+            <!-- Основной контент -->
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Верхняя панель с названием и крестиком -->
+                <Border Grid.Row="0" 
+                        Background="#F5F5F5" 
+                        CornerRadius="15,15,0,0"
+                        Padding="15,10">
+                    <Grid>
+                        <TextBlock x:Name="TitleText" 
+                                   Text="Изображение" 
+                                   FontSize="16" 
+                                   FontWeight="Bold" 
+                                   VerticalAlignment="Center"
+                                   Foreground="#333"/>
+                        <Button x:Name="CloseButton" 
+                                Content="✕" 
+                                Width="30" 
+                                Height="30"
+                                HorizontalAlignment="Right"
+                                Cursor="Hand"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                FontSize="18"
+                                FontWeight="Bold"
+                                Foreground="#666"
+                                Click="CloseButton_Click">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}"
+                                            CornerRadius="15">
+                                        <ContentPresenter HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </Grid>
+                </Border>
+
+                <!-- Область с картинкой (убираем CornerRadius у ScrollViewer) -->
+                <Border Grid.Row="1" 
+                        Background="#FAFAFA"
+                        CornerRadius="0,0,15,15">
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto" 
+                                  VerticalScrollBarVisibility="Auto">
+                        <Image x:Name="ImageViewerImage" 
+                               Stretch="Uniform" 
+                               Margin="20"
+                               MaxWidth="800"
+                               MaxHeight="600"/>
+                    </ScrollViewer>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- Кнопка закрытия по клику на фон -->
+        <Rectangle Fill="Transparent" Cursor="Hand" MouseLeftButtonDown="Background_Click"/>
+    </Grid>
+</Window>

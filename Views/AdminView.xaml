@@ -1,0 +1,90 @@
+﻿<UserControl x:Class="PizzaMania.Views.AdminView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="500" d:DesignWidth="700">
+    <TabControl Margin="10">
+        <TabItem Header="🍕 Пиццы">
+            <Grid Margin="5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBox x:Name="PizzaNameBox" Width="150" Margin="5" ToolTip="Название"/>
+                    <TextBox x:Name="PizzaPriceBox" Width="80" Margin="5" ToolTip="Цена"/>
+                    <Button Content="➕ Добавить" Click="AddPizza_Click" Margin="5" Background="#5CB85C" Foreground="White"/>
+                    <Button Content="✏️ Редактировать" Click="EditPizza_Click" Margin="5" Background="#F0AD4E" Foreground="White"/>
+                    <Button Content="❌ Удалить" Click="DeletePizza_Click" Margin="5" Background="#D9534F" Foreground="White"/>
+                </StackPanel>
+                <ListBox x:Name="PizzasList" Grid.Row="1" DisplayMemberPath="Name" SelectionChanged="PizzasList_SelectionChanged"/>
+            </Grid>
+        </TabItem>
+
+        <TabItem Header="🥬 Ингредиенты">
+            <Grid Margin="5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBox x:Name="IngredientNameBox" Width="120" Margin="5" ToolTip="Название"/>
+                    <TextBox x:Name="IngredientStockBox" Width="80" Margin="5" ToolTip="Остаток"/>
+                    <TextBox x:Name="IngredientUnitBox" Width="60" Margin="5" ToolTip="Ед. изм."/>
+                    <Button Content="➕ Добавить" Click="AddIngredient_Click" Margin="5" Background="#5CB85C" Foreground="White"/>
+                    <Button Content="✏️ Обновить остаток" Click="UpdateStock_Click" Margin="5" Background="#F0AD4E" Foreground="White"/>
+                </StackPanel>
+                <ListBox x:Name="IngredientsList" Grid.Row="1" DisplayMemberPath="Name" SelectionChanged="IngredientsList_SelectionChanged"/>
+            </Grid>
+        </TabItem>
+
+        <TabItem Header="🥤 Экстры">
+            <Grid Margin="5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBox x:Name="ExtraNameBox" Width="150" Margin="5" ToolTip="Название"/>
+                    <TextBox x:Name="ExtraPriceBox" Width="80" Margin="5" ToolTip="Цена"/>
+                    <Button Content="➕ Добавить" Click="AddExtra_Click" Margin="5" Background="#5CB85C" Foreground="White"/>
+                    <Button Content="❌ Удалить" Click="DeleteExtra_Click" Margin="5" Background="#D9534F" Foreground="White"/>
+                </StackPanel>
+                <ListBox x:Name="ExtrasList" Grid.Row="1" DisplayMemberPath="Name" SelectionChanged="ExtrasList_SelectionChanged"/>
+            </Grid>
+        </TabItem>
+
+        <TabItem Header="📦 Заказы">
+            <DataGrid x:Name="OrdersGrid" AutoGenerateColumns="False" IsReadOnly="True" Margin="5">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="50"/>
+                    <DataGridTextColumn Header="Клиент" Binding="{Binding CustomerName}" Width="120"/>
+                    <DataGridTextColumn Header="Адрес" Binding="{Binding Address}" Width="150"/>
+                    <DataGridTextColumn Header="Сумма" Binding="{Binding TotalAmount}" Width="80"/>
+                    <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="100"/>
+                    <DataGridTemplateColumn Header="Действие" Width="120">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="✅ Выполнен" Click="CompleteOrder_Click" Tag="{Binding}" Margin="2" Background="#5CB85C" Foreground="White" Padding="5,2"/>
+                                    <Button Content="❌ Отмена" Click="CancelOrder_Click" Tag="{Binding}" Margin="2" Background="#D9534F" Foreground="White" Padding="5,2"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </TabItem>
+
+        <TabItem Header="📊 Отчёты">
+            <StackPanel Margin="5">
+                <Button Content="📈 Самые популярные пиццы" Click="PopularPizzas_Click" Margin="0,5" Padding="10,5"/>
+                <Button Content="💰 Выручка за период" Click="Revenue_Click" Margin="0,5" Padding="10,5"/>
+                <Button Content="📦 Остатки ингредиентов" Click="StockReport_Click" Margin="0,5" Padding="10,5"/>
+                <DataGrid x:Name="ReportGrid" AutoGenerateColumns="True" Margin="0,10" MaxHeight="300"/>
+            </StackPanel>
+        </TabItem>
+    </TabControl>
+</UserControl>

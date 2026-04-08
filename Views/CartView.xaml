@@ -1,0 +1,58 @@
+﻿<UserControl x:Class="PizzaMania.Views.CartView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="500" d:DesignWidth="700">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Корзина" FontSize="24" FontWeight="Bold" Margin="0,0,0,15"/>
+
+        <ListBox x:Name="CartItemsList" Grid.Row="1" Margin="0,10">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="LightGray" BorderThickness="0,0,0,1" Padding="5">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding Name}" FontSize="14" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1" Text="{Binding Price}" Margin="20,0,10,0" VerticalAlignment="Center"/>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="10,0">
+                                <Button Content="-" Width="25" Click="DecreaseQuantity_Click" Tag="{Binding}" Background="#F0AD4E"/>
+                                <TextBlock Text="{Binding Quantity}" Width="30" TextAlignment="Center" VerticalAlignment="Center"/>
+                                <Button Content="+" Width="25" Click="IncreaseQuantity_Click" Tag="{Binding}" Background="#5CB85C"/>
+                            </StackPanel>
+                            <Button Grid.Column="3" Content="X" Background="Transparent" BorderThickness="0" 
+                                    FontSize="14" Click="RemoveItem_Click" Tag="{Binding}" Margin="10,0,0,0"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Grid.Row="2" Margin="0,15">
+            <Separator Margin="0,5"/>
+            <Grid Margin="0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Итого:" FontSize="18" FontWeight="Bold"/>
+                <TextBlock x:Name="TotalText" Grid.Column="1" FontSize="18" FontWeight="Bold" Foreground="Green"/>
+            </Grid>
+            <Button x:Name="CheckoutBtn" Content="Оформить заказ" FontSize="16" Height="40" 
+                    Background="#5CB85C" Foreground="White" Click="CheckoutBtn_Click"/>
+            <TextBlock x:Name="ErrorText" Foreground="Red" TextWrapping="Wrap" Margin="0,10" Visibility="Collapsed"/>
+        </StackPanel>
+    </Grid>
+</UserControl>
