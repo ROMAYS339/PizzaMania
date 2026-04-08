@@ -1,0 +1,20 @@
+﻿PizzaMania
+1.0.0.0
+
+winexe
+C#
+.cs
+C:\С# ПРОЕКТЫ\PizzaMania\obj\Release\net10.0-windows\
+PizzaMania
+none
+false
+TRACE;RELEASE;NET;NET10_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NET9_0_OR_GREATER;NET10_0_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
+C:\С# ПРОЕКТЫ\PizzaMania\App.xaml
+9992492260
+10-1695790726
+37-1134785002
+238-1338818554
+Views\AdminView.xaml;Views\CartView.xaml;Views\ConstructorView.xaml;Views\ImageViewer.xaml;Views\LoginWindow.xaml;Views\MainWindow.xaml;Views\MenuView.xaml;Views\OrderWindow.xaml;Views\RegisterWindow.xaml;
+
+True
+

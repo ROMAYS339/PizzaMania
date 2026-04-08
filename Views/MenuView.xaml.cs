@@ -22,7 +22,6 @@ namespace PizzaMania.Views
             LoadData();
         }
 
-       
         private void LoadData()
         {
             _pizzas = _context.Pizzas
@@ -68,7 +67,6 @@ namespace PizzaMania.Views
             if (extrasList != null) extrasList.ItemsSource = _extras;
         }
 
-        // Просмотр картинки пиццы
         private void ViewImage_Click(object sender, RoutedEventArgs e)
         {
             var pizza = (sender as Button)?.Tag as Pizza;
@@ -76,7 +74,9 @@ namespace PizzaMania.Views
             {
                 var viewer = new ImageViewer();
                 viewer.Owner = Window.GetWindow(this);
-                viewer.SetImage(pizza.ImagePath, pizza.Name ?? "Пицца");
+                // Обрезаем ведущий слеш, если есть
+                string path = pizza.ImagePath.StartsWith("/") ? pizza.ImagePath.Substring(1) : pizza.ImagePath;
+                viewer.SetImage(path, pizza.Name ?? "Пицца");
                 viewer.ShowDialog();
             }
             else
@@ -86,7 +86,6 @@ namespace PizzaMania.Views
             }
         }
 
-        // Просмотр картинки экстра
         private void ViewExtraImage_Click(object sender, RoutedEventArgs e)
         {
             var extra = (sender as Button)?.Tag as Extra;
@@ -94,7 +93,8 @@ namespace PizzaMania.Views
             {
                 var viewer = new ImageViewer();
                 viewer.Owner = Window.GetWindow(this);
-                viewer.SetImage(extra.ImagePath, extra.Name ?? "Товар");
+                string path = extra.ImagePath.StartsWith("/") ? extra.ImagePath.Substring(1) : extra.ImagePath;
+                viewer.SetImage(path, extra.Name ?? "Товар");
                 viewer.ShowDialog();
             }
             else

@@ -113,27 +113,26 @@ namespace PizzaMania.Helpers
         public static string GetPizzaImagePath(string? pizzaName)
         {
             if (string.IsNullOrWhiteSpace(pizzaName))
-                return "/Resources/Images/placeholder.png";
+                return "Resources/Images/placeholder.png";
 
             string fileName = pizzaName.ToLower() switch
             {
                 "маргарита" => "margherita.jpg",
                 "пепперони" => "pepperoni.jpg",
                 "гавайская" => "hawaiian.jpg",
-                "четыре сыра" => "four_cheese.jpg",
-                "мясная" => "meat.jpg",
+                "четыре сыра" => "four_cheese1.jpg",
+                "мясная" => "meat1.jpg",
                 "кола 0.5л" => "cola.jpg",
-                "картофель фри" => "fries.jpg",
+                "картофель фри" => "fries1.jpg",
                 "чесночные палочки" => "garlic_bread.jpg",
                 "сырный соус" => "cheese_sauce.jpg",
                 _ => "placeholder.png"
             };
 
-            string result = $"/Resources/Images/{fileName}";
+            string result = $"Resources/Images/{fileName}"; // без ведущего слеша
             Debug.WriteLine($"[ImageHelper] GetPizzaImagePath: {pizzaName} -> {result}");
             return result;
         }
-
         public static void ClearCache()
         {
             _imageCache.Clear();

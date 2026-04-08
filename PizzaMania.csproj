@@ -16,16 +16,60 @@
     <None Remove="Resources\Icons\logout.png" />
     <None Remove="Resources\Icons\menu.png" />
     <None Remove="Resources\Icons\menu_icon.png" />
+    <None Remove="Resources\Images\cheese_sauce.jpg" />
     <None Remove="Resources\Images\cheese_sauce.png" />
+    <None Remove="Resources\Images\cola.jpg" />
     <None Remove="Resources\Images\cola.png" />
+    <None Remove="Resources\Images\four_cheese.jpg" />
     <None Remove="Resources\Images\four_cheese.png" />
+    <None Remove="Resources\Images\four_cheese1.jpg" />
+    <None Remove="Resources\Images\fries.jpg" />
     <None Remove="Resources\Images\fries.png" />
+    <None Remove="Resources\Images\fries1.jpg" />
+    <None Remove="Resources\Images\fries1.png" />
+    <None Remove="Resources\Images\garlic_bread.jpg" />
     <None Remove="Resources\Images\garlic_bread.png" />
+    <None Remove="Resources\Images\hawaiian.jpg" />
     <None Remove="Resources\Images\hawaiian.png" />
+    <None Remove="Resources\Images\margherita.jpg" />
     <None Remove="Resources\Images\margherita.png" />
+    <None Remove="Resources\Images\meat.jpg" />
     <None Remove="Resources\Images\meat.png" />
+    <None Remove="Resources\Images\meat1.jpg" />
+    <None Remove="Resources\Images\meat1.png" />
+    <None Remove="Resources\Images\pepperoni.jpg" />
     <None Remove="Resources\Images\pepperoni.png" />
     <None Remove="Resources\Images\placeholder.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Resources\Images\cheese_sauce.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Images\cola.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Images\four_cheese1.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Images\fries1.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Images\garlic_bread.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Images\hawaiian.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Images\margherita.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Images\meat1.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Images\pepperoni.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
   <ItemGroup>
@@ -67,9 +111,9 @@
     <Resource Include="Resources\Icons\menu_icon.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Resources\Images\placeholder.png">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </Resource>
+    <Content Include="Resources\Images\placeholder.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
 </Project>
