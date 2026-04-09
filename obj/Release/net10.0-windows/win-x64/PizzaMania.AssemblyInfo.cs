@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PizzaMania")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8847e30ea35d9e1d0324bb7556963b2ed78cfbc5")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+903421650d5ecda5210685a36d2613be04586794")]
 [assembly: System.Reflection.AssemblyProductAttribute("PizzaMania")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PizzaMania")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

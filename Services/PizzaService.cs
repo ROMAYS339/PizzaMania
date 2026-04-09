@@ -41,23 +41,6 @@ namespace PizzaMania.Services
             return _context.Ingredients.Find(id);
         }
 
-        public bool CheckPizzaAvailability(int pizzaId, int quantity)
-        {
-            if (!ValidationHelper.IsValidQuantity(quantity))
-                return false;
-
-            var pizza = GetPizzaById(pizzaId);
-            if (pizza == null) return false;
-
-            foreach (var pi in pizza.PizzaIngredients)
-            {
-                var ingredient = _context.Ingredients.Find(pi.IngredientId);
-                if (ingredient.Stock < pi.Quantity * quantity)
-                    return false;
-            }
-            return true;
-        }
-
         public decimal CalculateCustomPizzaPrice(Dictionary<int, decimal> ingredientsWithQuantities)
         {
             decimal total = AppConstants.BaseDoughPrice;

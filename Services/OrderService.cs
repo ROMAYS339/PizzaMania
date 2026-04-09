@@ -35,35 +35,6 @@ namespace PizzaMania.Services
             using var transaction = _context.Database.BeginTransaction();
             try
             {
-                foreach (var item in items)
-                {
-                    if (!ValidationHelper.IsValidQuantity(item.quantity))
-                        return false;
-
-                    if (item.pizzaId.HasValue)
-                    {
-                        var pizza = _context.Pizzas.Include(p => p.PizzaIngredients)
-                            .First(p => p.Id == item.pizzaId);
-                        foreach (var pi in pizza.PizzaIngredients)
-                        {
-                            var ing = _context.Ingredients.Find(pi.IngredientId);
-                            if (ing.Stock < pi.Quantity * item.quantity)
-                                throw new Exception($"{AppConstants.ErrorNoIngredients}: {ing.Name}");
-                        }
-                    }
-                    else if (item.customPizzaId.HasValue)
-                    {
-                        var custom = _context.CustomPizzas.Include(c => c.Ingredients)
-                            .First(c => c.Id == item.customPizzaId);
-                        foreach (var ci in custom.Ingredients)
-                        {
-                            var ing = _context.Ingredients.Find(ci.IngredientId);
-                            if (ing.Stock < ci.Quantity * item.quantity)
-                                throw new Exception($"{AppConstants.ErrorNoIngredients}: {ing.Name}");
-                        }
-                    }
-                }
-
                 var order = new Order
                 {
                     UserId = Session.CurrentUser?.Id,
@@ -94,33 +65,47 @@ namespace PizzaMania.Services
 
                     if (item.pizzaId.HasValue)
                     {
-                        var pizza = _context.Pizzas.Include(p => p.PizzaIngredients)
+                        var pizza = _context.Pizzas
+                            .Include(p => p.PizzaIngredients)
+                            .ThenInclude(pi => pi.Ingredient)
                             .First(p => p.Id == item.pizzaId);
+
                         foreach (var pi in pizza.PizzaIngredients)
                         {
-                            var ing = _context.Ingredients.Find(pi.IngredientId);
-                            ing.Stock -= pi.Quantity * item.quantity;
+                            var ing = pi.Ingredient;
+                            if (ing == null) continue;
+
+                            decimal used = pi.Quantity * item.quantity;
+                            ing.Stock -= used;
+
                             _context.OrderIngredients.Add(new OrderIngredient
                             {
                                 OrderItemId = orderItem.Id,
                                 IngredientId = pi.IngredientId,
-                                QuantityUsed = pi.Quantity * item.quantity
+                                QuantityUsed = used
                             });
                         }
                     }
                     else if (item.customPizzaId.HasValue)
                     {
-                        var custom = _context.CustomPizzas.Include(c => c.Ingredients)
-                            .First(c => c.Id == item.customPizzaId);
-                        foreach (var ci in custom.Ingredients)
+                        var customIngredients = _context.CustomPizzaIngredients
+                            .Include(ci => ci.Ingredient)
+                            .Where(ci => ci.CustomPizzaId == item.customPizzaId)
+                            .ToList();
+
+                        foreach (var ci in customIngredients)
                         {
-                            var ing = _context.Ingredients.Find(ci.IngredientId);
-                            ing.Stock -= ci.Quantity * item.quantity;
+                            var ing = ci.Ingredient;
+                            if (ing == null) continue;
+
+                            decimal used = ci.Quantity * item.quantity;
+                            ing.Stock -= used;
+
                             _context.OrderIngredients.Add(new OrderIngredient
                             {
                                 OrderItemId = orderItem.Id,
                                 IngredientId = ci.IngredientId,
-                                QuantityUsed = ci.Quantity * item.quantity
+                                QuantityUsed = used
                             });
                         }
                     }

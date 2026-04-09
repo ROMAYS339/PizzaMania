@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
 
 namespace PizzaMania.Models
 {
@@ -9,10 +8,11 @@ namespace PizzaMania.Models
         public int Id { get; set; }
         public int? UserId { get; set; }
         public User? User { get; set; }
-        public string? Name { get; set; }
+        public string Name { get; set; } = string.Empty;
         public decimal TotalPrice { get; set; }
-        public DateTime CreatedAt { get; set; } = DateTime.Now;
+        public DateTime CreatedAt { get; set; }
 
-        public virtual ICollection<CustomPizzaIngredient>? Ingredients { get; set; }
+        // ДОБАВИТЬ ЭТО СВОЙСТВО
+        public virtual ICollection<CustomPizzaIngredient> CustomPizzaIngredients { get; set; } = new List<CustomPizzaIngredient>();
     }
 }

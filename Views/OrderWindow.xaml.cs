@@ -81,7 +81,7 @@ namespace PizzaMania.Views
             }
             else
             {
-                ShowError(AppConstants.ErrorNoIngredients);
+                ShowError("Ошибка при создании заказа. Проверьте введённые данные.");
             }
         }
 
@@ -91,7 +91,6 @@ namespace PizzaMania.Views
             ErrorText.Visibility = Visibility.Visible;
         }
 
-        // Свойство, чтобы проверить, был ли заказ подтвержден
         public bool IsConfirmed => _isConfirmed;
     }
 }
